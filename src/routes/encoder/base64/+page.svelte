@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CopyButton from '$lib/components/copy-button.svelte';
+	import CopyButton from '#lib/components/copy-button.svelte';
 	import { Base64ToString, StringToBase64 } from './convert';
 	let inputData = '';
 	$: encoded = StringToBase64(inputData);

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CopyButton from '$lib/components/copy-button.svelte';
+	import CopyButton from '#lib/components/copy-button.svelte';
 	// let inputData = 'https://mozilla.org/?x=шеллы';
 	let inputData = '';
 

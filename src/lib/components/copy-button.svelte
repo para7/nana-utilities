@@ -5,7 +5,7 @@
 
 	export let button_text = 'copy';
 
-	$: action = () => {
+	function action() {
 		navigator.clipboard.writeText(text);
 		onclick();
 
@@ -14,7 +14,7 @@
 		setTimeout(() => {
 			button_text = tmp;
 		}, 1000);
-	};
+	}
 </script>
 
 <button onclick={action} disabled={disabled || text === ''}>{button_text}</button>

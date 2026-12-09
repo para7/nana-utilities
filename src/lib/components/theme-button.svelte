@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { IsDarkMode } from '$lib/features/system/IsDarkMode';
+	import { IsDarkMode } from '#lib/features/system/IsDarkMode.ts';
 
 	const onClick = () => {
 		if (IsDarkMode()) {

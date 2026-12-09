@@ -1,5 +1,5 @@
 <script>
-	import { PAGES } from '$lib/ROUTES';
+	import { PAGES } from '#lib/ROUTES.ts';
 </script>
 
 <!-- 箇条書きでリンクを並べる -->
