@@ -1,6 +1,10 @@
 <script lang="ts">
 </script>
 
+<svelte:head>
+	<title>About | Nana Utilities</title>
+</svelte:head>
+
 <div class="container">
 	<h2>モチベーション</h2>
 	<div class="block">

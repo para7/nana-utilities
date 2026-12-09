@@ -2,6 +2,10 @@
 	import { PAGES } from '#lib/ROUTES.ts';
 </script>
 
+<svelte:head>
+	<title>Nana Utilities</title>
+</svelte:head>
+
 <!-- 箇条書きでリンクを並べる -->
 <ul>
 	<li><a href={PAGES['/image-converter']}>画像形式変換</a></li>
