@@ -2,213 +2,126 @@
 	import CopyButton from '#lib/components/copy-button.svelte';
 	import { generateUUID, generateMultipleUUIDs, isValidUUID } from './generator';
 
-	let singleUuid = generateUUID();
-	let multipleCount = 5;
-	let multipleUuids: string[] = generateMultipleUUIDs(multipleCount);
-	let validationInput = '';
-	$: isValid = validationInput ? isValidUUID(validationInput) : null;
+	const MAX_COUNT = 100;
 
-	const regenerateSingle = () => {
-		singleUuid = generateUUID();
-	};
+	let singleUuid = $state(generateUUID());
+	let multipleCount = $state(5);
+	let multipleUuids: string[] = $state(generateMultipleUUIDs(5));
+	let validationInput = $state('');
+	let isValid = $derived(validationInput ? isValidUUID(validationInput) : null);
 
 	const regenerateMultiple = () => {
+		multipleCount = Math.min(Math.max(Math.trunc(multipleCount) || 1, 1), MAX_COUNT);
 		multipleUuids = generateMultipleUUIDs(multipleCount);
-	};
-
-	const handleCountChange = () => {
-		// Ensure count is between 1 and 100
-		if (multipleCount < 1) multipleCount = 1;
-		if (multipleCount > 100) multipleCount = 100;
-		regenerateMultiple();
 	};
 </script>
 
 <svelte:head>
-	<title>UUID Generator</title>
+	<title>UUID 生成 | Nana Utilities</title>
 </svelte:head>
 
-<h2>UUID Generator</h2>
+<h1>UUID 生成</h1>
 
-<div class="section">
-	<h3>Single UUID</h3>
-	<div class="uuid-display">
-		<span class="uuid-text">{singleUuid}</span>
-		<div class="button-group">
-			<CopyButton text={singleUuid} />
-			<button onclick={regenerateSingle} class="generate-btn">Generate New</button>
-		</div>
+<section>
+	<div class="uuid-row single">
+		<code>{singleUuid}</code>
+		<CopyButton text={singleUuid} />
+		<button type="button" class="secondary outline" onclick={() => (singleUuid = generateUUID())}>
+			再生成
+		</button>
 	</div>
-</div>
+</section>
 
-<div class="margin"></div>
-
-<div class="section">
-	<h3>Multiple UUIDs</h3>
-	<div class="count-control">
-		<label for="count">Count:</label>
+<section>
+	<h2>まとめて生成</h2>
+	<form
+		role="group"
+		onsubmit={(e) => {
+			e.preventDefault();
+			regenerateMultiple();
+		}}
+	>
 		<input
 			type="number"
-			id="count"
+			aria-label="生成する個数"
 			bind:value={multipleCount}
-			onchange={handleCountChange}
 			min="1"
-			max="100"
+			max={MAX_COUNT}
 		/>
-		<button onclick={regenerateMultiple} class="generate-btn">Generate</button>
-	</div>
-	<div class="uuid-list">
+		<button type="submit">生成</button>
+	</form>
+	<ol>
 		{#each multipleUuids as uuid, index (uuid)}
-			<div class="uuid-item">
-				<span class="uuid-index">{index + 1}.</span>
-				<span class="uuid-text">{uuid}</span>
-				<CopyButton text={uuid} />
-			</div>
+			<li>
+				<div class="uuid-row">
+					<code>{uuid}</code>
+					<CopyButton text={uuid} target={`${index + 1} 番目の UUID`} />
+				</div>
+			</li>
 		{/each}
-	</div>
-</div>
+	</ol>
+</section>
 
-<div class="margin"></div>
-
-<div class="section">
-	<h3>UUID Validator</h3>
+<section>
+	<h2>検証</h2>
 	<input
 		type="text"
-		placeholder="Paste UUID to validate"
+		aria-label="検証する UUID"
+		placeholder="00000000-0000-4000-8000-000000000000"
 		bind:value={validationInput}
-		class="validation-input"
+		aria-invalid={isValid === null ? undefined : !isValid}
+		aria-describedby="validation-result"
 	/>
-	{#if isValid !== null}
-		<div class="validation-result" class:valid={isValid} class:invalid={!isValid}>
-			{isValid ? '✓ Valid UUID' : '✗ Invalid UUID'}
-		</div>
-	{/if}
-</div>
+	<small id="validation-result">
+		{#if isValid !== null}
+			{isValid ? 'UUID として正しい形式です' : 'UUID として正しくない形式です'}
+		{/if}
+	</small>
+</section>
 
 <style>
-	.section {
-		margin-bottom: 2rem;
-	}
-
-	h3 {
-		margin-bottom: 1rem;
-		color: var(--gray-12);
-	}
-
-	.uuid-display {
+	.uuid-row {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: 1rem;
-		background-color: var(--gray-2);
-		border-radius: 0.5rem;
+		gap: calc(var(--pico-spacing) * 0.5);
 		flex-wrap: wrap;
 	}
 
-	.uuid-text {
-		font-family: monospace;
-		font-size: 1.1rem;
-		color: var(--gray-12);
-		word-break: break-all;
+	.uuid-row code {
 		flex: 1;
-		min-width: 200px;
+		min-width: 0;
+		word-break: break-all;
 	}
 
-	.button-group {
-		display: flex;
-		gap: 0.5rem;
-		align-items: center;
+	.single code {
+		padding: var(--pico-spacing);
+		font-size: 1.25rem;
 	}
 
-	.generate-btn {
-		padding: 0.5rem 1rem;
-		background-color: var(--gray-6);
-		color: var(--gray-12);
-		border: 1px solid var(--gray-7);
-		border-radius: 0.25rem;
-		cursor: pointer;
-		transition: background-color 0.2s;
+	.single button {
+		margin: 0;
+		padding: 0.25rem 0.75rem;
+		font-size: 0.875rem;
 	}
 
-	.generate-btn:hover {
-		background-color: var(--gray-7);
+	form {
+		max-width: 20rem;
 	}
 
-	.count-control {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-bottom: 1rem;
+	form button {
+		flex: none;
+		white-space: nowrap;
 	}
 
-	.count-control label {
-		color: var(--gray-12);
+	ol {
+		padding-left: 2.5em;
 	}
 
-	.count-control input {
-		width: 80px;
-		padding: 0.5rem;
-		background-color: var(--gray-2);
-		color: var(--gray-12);
-		border: 1px solid var(--gray-7);
-		border-radius: 0.25rem;
+	ol li {
+		margin-bottom: calc(var(--pico-spacing) * 0.5);
 	}
 
-	.uuid-list {
-		background-color: var(--gray-2);
-		border-radius: 0.5rem;
-		padding: 1rem;
-		max-height: 400px;
-		overflow-y: auto;
-	}
-
-	.uuid-item {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.5rem;
-		margin-bottom: 0.5rem;
-		background-color: var(--gray-3);
-		border-radius: 0.25rem;
-	}
-
-	.uuid-item:last-child {
-		margin-bottom: 0;
-	}
-
-	.uuid-index {
-		color: var(--gray-11);
-		min-width: 30px;
-	}
-
-	.validation-input {
-		width: 100%;
-		padding: 0.75rem;
-		background-color: var(--gray-2);
-		color: var(--gray-12);
-		border: 1px solid var(--gray-7);
-		border-radius: 0.25rem;
-		font-family: monospace;
-		margin-bottom: 0.5rem;
-	}
-
-	.validation-result {
-		padding: 0.75rem;
-		border-radius: 0.25rem;
-		font-weight: 600;
-	}
-
-	.validation-result.valid {
-		background-color: #2d5016;
-		color: #86efac;
-	}
-
-	.validation-result.invalid {
-		background-color: #502016;
-		color: #fca5a5;
-	}
-
-	.margin {
-		margin-bottom: 1rem;
+	input[type='text'] {
+		font-family: var(--pico-font-family-monospace);
 	}
 </style>
