@@ -1,10 +1,10 @@
 <script lang="ts">
 	import './theme.css';
 
-	import ThemeButton from '$lib/components/theme-button.svelte';
-	import { PAGES } from '$lib/ROUTES';
+	import ThemeButton from '#lib/components/theme-button.svelte';
+	import { PAGES } from '#lib/ROUTES.ts';
 	import { onNavigate } from '$app/navigation';
-	import GithubIcon from '$lib/components/github-icon.svelte';
+	import GithubIcon from '#lib/components/github-icon.svelte';
 
 	// https://svelte.dev/blog/view-transitions
 	onNavigate((navigation) => {

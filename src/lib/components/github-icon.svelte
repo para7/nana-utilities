@@ -1,5 +1,5 @@
 <script>
-	import img from '$lib/assets/images/github-mark.png';
+	import img from '#lib/assets/images/github-mark.png';
 </script>
 
 <img class="github-logo" alt="github link" src={img} />

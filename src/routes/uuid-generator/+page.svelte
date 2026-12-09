@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CopyButton from '$lib/components/copy-button.svelte';
+	import CopyButton from '#lib/components/copy-button.svelte';
 	import { generateUUID, generateMultipleUUIDs, isValidUUID } from './generator';
 
 	let singleUuid = generateUUID();
@@ -58,7 +58,7 @@
 		<button onclick={regenerateMultiple} class="generate-btn">Generate</button>
 	</div>
 	<div class="uuid-list">
-		{#each multipleUuids as uuid, index}
+		{#each multipleUuids as uuid, index (uuid)}
 			<div class="uuid-item">
 				<span class="uuid-index">{index + 1}.</span>
 				<span class="uuid-text">{uuid}</span>

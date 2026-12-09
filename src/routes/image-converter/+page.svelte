@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ImageConvert } from '$lib/image-convert.client';
+	import { ImageConvert } from '#lib/image-convert.client.ts';
 	import type { ClipboardEventHandler } from 'svelte/elements';
 
 	let stateText = $state('ペーストされたデータがありません。');
@@ -104,14 +104,14 @@
 				({images?.pngFileName})
 			</p>
 			<p>
-				<a download={`${fileBasename}-${quality.toFixed(1)}.jpg`} href={images?.jpegSrc}
-					>Download JPEG image
+				<a download={`${fileBasename}-${quality.toFixed(1)}.jpg`} href={images?.jpegSrc}>
+					Download JPEG image
 				</a>
 				({images?.jpegFileName})
 			</p>
 			<p>
-				<a download={`${fileBasename}-${quality.toFixed(1)}.webp`} href={images?.webpSrc}
-					>Download WebP image
+				<a download={`${fileBasename}-${quality.toFixed(1)}.webp`} href={images?.webpSrc}>
+					Download WebP image
 				</a>
 				({images?.webpFileName})
 			</p>
@@ -126,9 +126,9 @@
 			<p>変換はブラウザの canvas のみで実施され、サーバーに送信されることはありません。</p>
 			<p>動作確認は Windows 上の Google Chrome, Firefox でのみ行っています。</p>
 			<p>
-				<a href="https://developer.mozilla.org/ja/docs/Web/API/HTMLCanvasElement/toDataURL"
-					>https://developer.mozilla.org/ja/docs/Web/API/HTMLCanvasElement/toDataURL</a
-				>
+				<a href="https://developer.mozilla.org/ja/docs/Web/API/HTMLCanvasElement/toDataURL">
+					https://developer.mozilla.org/ja/docs/Web/API/HTMLCanvasElement/toDataURL
+				</a>
 			</p>
 		</div>
 		<div>TODO: ファイルアップロードにも対応させる</div>
