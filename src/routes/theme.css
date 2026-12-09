@@ -39,7 +39,7 @@
 	border: 0;
 }
 
-/* Material Design の shared axis (X) トランジション */
+/* https://svelte.dev/blog/view-transitions */
 @keyframes fade-in {
 	from {
 		opacity: 0;

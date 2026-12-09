@@ -3,17 +3,13 @@
 	import { generateUUID, generateMultipleUUIDs, isValidUUID } from './generator';
 
 	const MAX_COUNT = 100;
+	const DEFAULT_COUNT = 5;
 
 	let singleUuid = $state(generateUUID());
-	let multipleCount = $state(5);
-	let multipleUuids: string[] = $state(generateMultipleUUIDs(5));
+	let multipleCount = $state(DEFAULT_COUNT);
+	let multipleUuids: string[] = $state(generateMultipleUUIDs(DEFAULT_COUNT));
 	let validationInput = $state('');
 	let isValid = $derived(validationInput ? isValidUUID(validationInput) : null);
-
-	const regenerateMultiple = () => {
-		multipleCount = Math.min(Math.max(Math.trunc(multipleCount) || 1, 1), MAX_COUNT);
-		multipleUuids = generateMultipleUUIDs(multipleCount);
-	};
 </script>
 
 <svelte:head>
@@ -25,7 +21,7 @@
 <section>
 	<div class="uuid-row single">
 		<code>{singleUuid}</code>
-		<CopyButton text={singleUuid} />
+		<CopyButton text={singleUuid} target="UUID" />
 		<button type="button" class="secondary outline" onclick={() => (singleUuid = generateUUID())}>
 			再生成
 		</button>
@@ -38,7 +34,7 @@
 		role="group"
 		onsubmit={(e) => {
 			e.preventDefault();
-			regenerateMultiple();
+			multipleUuids = generateMultipleUUIDs(multipleCount);
 		}}
 	>
 		<input
@@ -47,6 +43,7 @@
 			bind:value={multipleCount}
 			min="1"
 			max={MAX_COUNT}
+			required
 		/>
 		<button type="submit">生成</button>
 	</form>
@@ -69,7 +66,7 @@
 		aria-label="検証する UUID"
 		placeholder="00000000-0000-4000-8000-000000000000"
 		bind:value={validationInput}
-		aria-invalid={isValid === null ? undefined : !isValid}
+		aria-invalid={isValid === false ? 'true' : undefined}
 		aria-describedby="validation-result"
 	/>
 	<small id="validation-result">

@@ -1,8 +1,8 @@
 <script lang="ts">
 	type Props = {
 		text: string;
-		/** 同じ画面にコピーボタンが複数あるとき、どれをコピーするかを読み上げで区別する */
-		target?: string;
+		/** 何をコピーするか。読み上げで複数のコピーボタンを区別する */
+		target: string;
 		disabled?: boolean;
 	};
 
@@ -32,7 +32,7 @@
 	class="secondary outline"
 	onclick={copy}
 	disabled={disabled || text === ''}
-	aria-label={target ? `${target}をコピー` : undefined}
+	aria-label={`${target}をコピー`}
 >
 	{status === 'copied' ? 'コピー済み' : 'コピー'}
 </button>

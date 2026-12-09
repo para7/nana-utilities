@@ -6,8 +6,9 @@
 	import GithubIcon from '#lib/components/github-icon.svelte';
 	import { PAGES } from '#lib/ROUTES.ts';
 	import { onNavigate } from '$app/navigation';
+	import type { Snippet } from 'svelte';
 
-	let { children } = $props();
+	let { children }: { children: Snippet } = $props();
 
 	// https://svelte.dev/blog/view-transitions
 	onNavigate((navigation) => {
