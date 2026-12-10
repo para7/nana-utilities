@@ -13,14 +13,19 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "vitest",
 		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"vrt": "pnpm build && docker compose --project-directory . -f playwright/compose.yaml run --rm --remove-orphans vrt npx playwright test --config=playwright/vrt.config.ts",
+		"vrt:update": "pnpm vrt --update-snapshots",
+		"vrt:report": "playwright show-report playwright/report-vrt --host 0.0.0.0"
 	},
 	"devDependencies": {
 		"@eslint/js": "10.0.1",
 		"@picocss/pico": "2.1.1",
+		"@playwright/test": "1.65.2",
 		"@sveltejs/adapter-static": "4.0.1",
 		"@sveltejs/kit": "3.5.1",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
+		"@types/node": "24.19.4",
 		"eslint": "10.16.0",
 		"eslint-config-prettier": "10.1.9",
 		"eslint-plugin-svelte": "3.24.1",

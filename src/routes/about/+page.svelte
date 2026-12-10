@@ -26,6 +26,9 @@
 <p>機能追加のリクエストや不具合報告ありましたら、今は一旦 github の issue へお願いいたします。</p>
 <p>Pull Request も歓迎です。</p>
 
+<h2>作者サイト</h2>
+<p>本サイト作者のホームページは<a href="https://room.nanaket.dev">こちら</a></p>
+
 <h2>サイト構成技術</h2>
 
 <table>
