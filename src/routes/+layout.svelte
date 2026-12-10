@@ -6,9 +6,13 @@
 	import GithubIcon from '#lib/components/github-icon.svelte';
 	import { PAGES } from '#lib/ROUTES.ts';
 	import { onNavigate } from '$app/navigation';
+<<<<<<< HEAD
 	import { page } from '$app/state';
+=======
+	import type { Snippet } from 'svelte';
+>>>>>>> origin/feat/29-redesign-pico
 
-	let { children } = $props();
+	let { children }: { children: Snippet } = $props();
 
 	// https://svelte.dev/blog/view-transitions
 	onNavigate((navigation) => {
