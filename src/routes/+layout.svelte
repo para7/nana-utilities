@@ -6,11 +6,8 @@
 	import GithubIcon from '#lib/components/github-icon.svelte';
 	import { PAGES } from '#lib/ROUTES.ts';
 	import { onNavigate } from '$app/navigation';
-<<<<<<< HEAD
 	import { page } from '$app/state';
-=======
 	import type { Snippet } from 'svelte';
->>>>>>> origin/feat/29-redesign-pico
 
 	let { children }: { children: Snippet } = $props();
 
@@ -55,10 +52,10 @@
 <footer class="container">
 	<nav>
 		<ul>
-		<!-- / 以外にいるときのみ表示 -->
-		{#if page.url.pathname !== PAGES['/']}
-			<li><a href={PAGES['/']}>トップページへ戻る</a></li>
-		{/if}
+			<!-- / 以外にいるときのみ表示 -->
+			{#if page.url.pathname !== PAGES['/']}
+				<li><a href={PAGES['/']}>トップページへ戻る</a></li>
+			{/if}
 		</ul>
 	</nav>
 </footer>
