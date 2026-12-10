@@ -8,3 +8,7 @@ node_modules
 !.env.example
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# VRT の出力（ベースラインの playwright/vrt/__screenshots__ はコミットする）
+/playwright/report-vrt
+/playwright/test-results-vrt
