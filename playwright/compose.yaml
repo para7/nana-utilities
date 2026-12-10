@@ -1,0 +1,15 @@
+services:
+  vrt:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble # package.json の @playwright/test と揃える
+    # ベースライン画像を CI (ubuntu-latest = amd64) と突き合わせるため、撮影するアーキテクチャを固定する。
+    # arm64 のマシンで撮ると全画面が差分になる。
+    platform: linux/amd64
+    user: '${UID:-1000}:${GID:-1000}'
+    working_dir: /work
+    volumes:
+      - .:/work
+    environment:
+      SKIP_REPORT: ${SKIP_REPORT:-}
+      # vrt.config.ts の forbidOnly は CI で切り替えるが、テストはコンテナの中で動く
+      CI: ${CI:-}
+      HOME: /tmp

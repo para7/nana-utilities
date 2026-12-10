@@ -29,3 +29,77 @@ jobs:
         run: pnpm test run
       - name: Build
         run: pnpm build
+
+  # PR では差分で落とさず、撮り直した画像をそのまま head ブランチにコミットする。
+  # VRT は「見た目の正しさ」ではなく「どの画面に変更が入ったか」を見る装置なので、
+  # 赤にして開発者に pnpm vrt:update を打たせても、出来上がる差分は CI が撮るものと同じ。
+  vrt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # 撮り直しを head ブランチに push するため
+    permissions:
+      contents: write
+    env:
+      # fork からの PR は GITHUB_TOKEN が read-only で push できないので、自動コミットせず差分で落とす。
+      # master への push も撮り直しを積む先が無いので差分で落とす。
+      AUTOCOMMIT: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # pull_request の既定 ref は master を取り込んだ merge commit で、push 先が無い。
+          # また merge commit で撮ると「ブランチには入っていない master の変更」まで
+          # 画像に写り、ブランチ上で pnpm vrt が通らなくなる。head を直接撮る。
+          ref: ${{ env.AUTOCOMMIT == 'true' && github.event.pull_request.head.ref || '' }}
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # compose.yaml が bind mount した /work に書き込むため、
+      # runner の uid/gid をコンテナに合わせる（既定の 1000 では権限が合わない）。
+      # bash の UID は readonly で `UID=... cmd` が失敗するため GITHUB_ENV 経由で渡す
+      - name: Set container uid/gid
+        run: |
+          echo "UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "GID=$(id -g)" >> "$GITHUB_ENV"
+
+      # --update-snapshots は差分を書き直したうえでテストを通すので、
+      # このステップが落ちるのは描画差分ではなく本当の失敗（ページが開けない等）だけ。
+      - name: Run VRT (update baselines)
+        if: env.AUTOCOMMIT == 'true'
+        run: SKIP_REPORT=1 pnpm vrt:update
+
+      - name: Run VRT
+        if: env.AUTOCOMMIT != 'true'
+        run: SKIP_REPORT=1 pnpm vrt
+
+      # GITHUB_TOKEN での push は CI を回さない（GitHub のループ防止仕様）。
+      # このコミットで変わるのは PNG だけで他ジョブの結果に影響しないため、回らないままで構わない。
+      - name: Commit updated baselines
+        if: env.AUTOCOMMIT == 'true'
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ -z "$(git status --porcelain -- playwright/vrt/__screenshots__)" ]; then
+            echo "no visual diff"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A playwright/vrt/__screenshots__
+          git commit -m "chore(vrt): ベースライン画像を撮り直す"
+          git push origin "HEAD:$HEAD_REF"
+
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: vrt-report
+          path: |
+            playwright/report-vrt/
+            playwright/test-results-vrt/
+          retention-days: 7
