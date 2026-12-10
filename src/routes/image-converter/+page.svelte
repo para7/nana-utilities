@@ -69,81 +69,107 @@
 <!-- TODO: ファイルアップロードにも対応させる -->
 {#if loadedImage && images}
 	<div class="grid">
-		<figure>
+		<figure class="s12 m6">
 			<img src={loadedImage.src} alt={fileName} />
 			<figcaption>{fileName}</figcaption>
 		</figure>
 
-		<div>
-			<label>
-				ファイル名
-				<input type="text" bind:value={fileBasename} />
-			</label>
-
-			<label>
-				JPEG・WebP の品質
-				<span class="range">
-					<input type="range" min="0.1" max="1.0" step="0.1" bind:value={quality} />
-					<output>{quality.toFixed(1)}</output>
-				</span>
-			</label>
-
-			<div class="downloads">
-				<a role="button" download={images.pngFileName} href={images.pngSrc}>PNG</a>
-				<a role="button" download={images.jpegFileName} href={images.jpegSrc}>JPEG</a>
-				<a role="button" download={images.webpFileName} href={images.webpSrc}>WebP</a>
+		<div class="s12 m6">
+			<div class="field label border">
+				<input id="file-basename" type="text" bind:value={fileBasename} />
+				<label for="file-basename">ファイル名</label>
 			</div>
+
+			<label for="quality">JPEG・WebP の品質</label>
+			<div class="row">
+				<div class="slider">
+					<input id="quality" type="range" min="0.1" max="1.0" step="0.1" bind:value={quality} />
+					<span></span>
+				</div>
+				<output for="quality">{quality.toFixed(1)}</output>
+			</div>
+
+			<nav class="wrap">
+				<a class="button" download={images.pngFileName} href={images.pngSrc}>
+					<i aria-hidden="true">download</i><span>PNG</span>
+				</a>
+				<a class="button" download={images.jpegFileName} href={images.jpegSrc}>
+					<i aria-hidden="true">download</i><span>JPEG</span>
+				</a>
+				<a class="button" download={images.webpFileName} href={images.webpSrc}>
+					<i aria-hidden="true">download</i><span>WebP</span>
+				</a>
+			</nav>
 		</div>
 	</div>
-	<p><small>Ctrl + V で別の画像に差し替えられます。</small></p>
+	<p class="hint"><kbd>Ctrl</kbd> + <kbd>V</kbd> で別の画像に差し替え</p>
 {:else}
-	<article class="paste-area">
+	<div class="paste-area">
+		<i class="extra" aria-hidden="true">content_paste</i>
 		<p><kbd>Ctrl</kbd> + <kbd>V</kbd> で画像をペースト</p>
-		<p role="status"><small>{stateText}</small></p>
-	</article>
+		<p role="status" class="hint">{stateText}</p>
+	</div>
 
 	<p>
 		ペーストした画像を JPEG・PNG・WebP 形式に変換してダウンロードできます。変換はブラウザの
 		<a href="https://developer.mozilla.org/ja/docs/Web/API/HTMLCanvasElement/toDataURL">canvas</a>
 		のみで行い、サーバーには送信しません。
 	</p>
-	<p><small>動作確認は Windows 上の Google Chrome, Firefox でのみ行っています。</small></p>
+	<p class="hint">動作確認は Windows 上の Google Chrome, Firefox でのみ行っています。</p>
 {/if}
 
 <style>
 	figure img {
-		max-height: 300px;
+		inline-size: 100%;
+		max-block-size: 20rem;
 		object-fit: contain;
+		border-radius: 0.75rem;
+		background-color: var(--surface-container);
 	}
 
-	.range {
-		display: flex;
-		align-items: center;
-		gap: var(--pico-spacing);
+	figcaption {
+		margin-block-start: 0.5rem;
+		color: var(--on-surface-variant);
+		word-break: break-all;
 	}
 
-	.range input {
-		margin: 0;
+	label[for='quality'] {
+		display: block;
+		margin-block-start: 1.5rem;
+		color: var(--on-surface-variant);
 	}
 
-	.range output {
+	/* .slider.max は Beer CSS では太いスライダーの指定になるため、幅は自前で伸ばす */
+	.slider {
+		flex: 1;
+	}
+
+	output {
 		font-variant-numeric: tabular-nums;
 	}
 
-	.downloads {
-		display: flex;
-		flex-wrap: wrap;
-		gap: calc(var(--pico-spacing) * 0.5);
+	nav {
+		margin-block-start: 1.5rem;
 	}
 
 	.paste-area {
-		text-align: center;
-		border: var(--pico-border-width) dashed var(--pico-form-element-border-color);
-		box-shadow: none;
-		padding-block: calc(var(--pico-spacing) * 4);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		padding-block: 4rem;
+		border: 0.125rem dashed var(--outline);
+		border-radius: 1rem;
+		color: var(--on-surface-variant);
+		font-size: 1rem;
 	}
 
-	.paste-area p:last-child {
+	.paste-area p {
 		margin: 0;
+	}
+
+	.hint {
+		font-size: 0.75rem;
+		color: var(--on-surface-variant);
 	}
 </style>

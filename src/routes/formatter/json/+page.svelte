@@ -29,37 +29,25 @@
 
 <h1>JSON フォーマット</h1>
 
-<textarea
-	aria-label="JSON"
-	placeholder="☆ここにJSONを入力☆"
-	bind:value={inputJson}
-	rows={6}
-	aria-invalid={result.error ? 'true' : undefined}></textarea>
+<div class="field border" class:invalid={result.error}>
+	<textarea
+		aria-label="JSON"
+		placeholder="☆ここにJSONを入力☆"
+		bind:value={inputJson}
+		rows={6}
+		aria-invalid={result.error ? 'true' : undefined}></textarea>
+</div>
 
 <fieldset>
 	<legend>インデント</legend>
-	{#each INDENTS as option (option.label)}
-		<label>
-			<input type="radio" name="indent" value={option.value} bind:group={indent} />
-			{option.label}
-		</label>
-	{/each}
+	<div class="row wrap">
+		{#each INDENTS as option (option.label)}
+			<label class="radio">
+				<input type="radio" name="indent" value={option.value} bind:group={indent} />
+				<span>{option.label}</span>
+			</label>
+		{/each}
+	</div>
 </fieldset>
 
 <ResultBlock label="フォーマット結果" value={result.text} error={result.error} />
-
-<style>
-	fieldset {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--pico-spacing);
-	}
-
-	legend {
-		width: 100%;
-	}
-
-	label {
-		margin: 0;
-	}
-</style>

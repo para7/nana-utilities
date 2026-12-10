@@ -12,6 +12,7 @@
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	const STATUS_TEXT = { idle: '', copied: 'コピーしました', failed: 'コピーできませんでした' };
+	const ICON = { idle: 'content_copy', copied: 'check', failed: 'error' };
 
 	async function copy() {
 		clearTimeout(timer);
@@ -29,20 +30,11 @@
 
 <button
 	type="button"
-	class="secondary outline"
+	class="circle transparent"
 	onclick={copy}
 	disabled={disabled || text === ''}
 	aria-label={`${target}をコピー`}
 >
-	{status === 'copied' ? 'コピー済み' : 'コピー'}
+	<i>{ICON[status]}</i>
 </button>
 <span role="status" class="visually-hidden">{STATUS_TEXT[status]}</span>
-
-<style>
-	button {
-		margin: 0;
-		padding: 0.25rem 0.75rem;
-		font-size: 0.875rem;
-		white-space: nowrap;
-	}
-</style>

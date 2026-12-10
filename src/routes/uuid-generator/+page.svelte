@@ -18,42 +18,46 @@
 
 <h1>UUID 生成</h1>
 
-<section>
-	<div class="uuid-row single">
-		<code>{singleUuid}</code>
-		<CopyButton text={singleUuid} target="UUID" />
-		<button type="button" class="secondary outline" onclick={() => (singleUuid = generateUUID())}>
-			再生成
-		</button>
-	</div>
-</section>
+<div class="single row">
+	<code class="max">{singleUuid}</code>
+	<CopyButton text={singleUuid} target="UUID" />
+	<button
+		type="button"
+		class="circle transparent"
+		aria-label="再生成"
+		onclick={() => (singleUuid = generateUUID())}
+	>
+		<i>refresh</i>
+	</button>
+</div>
 
 <section>
 	<h2>まとめて生成</h2>
 	<form
-		role="group"
+		class="row"
 		onsubmit={(e) => {
 			e.preventDefault();
 			multipleUuids = generateMultipleUUIDs(multipleCount);
 		}}
 	>
-		<input
-			type="number"
-			aria-label="生成する個数"
-			bind:value={multipleCount}
-			min="1"
-			max={MAX_COUNT}
-			required
-		/>
+		<div class="field border small">
+			<input
+				type="number"
+				aria-label="生成する個数"
+				bind:value={multipleCount}
+				min="1"
+				max={MAX_COUNT}
+				required
+			/>
+		</div>
 		<button type="submit">生成</button>
 	</form>
 	<ol>
 		{#each multipleUuids as uuid, index (uuid)}
-			<li>
-				<div class="uuid-row">
-					<code>{uuid}</code>
-					<CopyButton text={uuid} target={`${index + 1} 番目の UUID`} />
-				</div>
+			<li class="row">
+				<span class="index" aria-hidden="true">{index + 1}</span>
+				<code class="max">{uuid}</code>
+				<CopyButton text={uuid} target={`${index + 1} 番目の UUID`} />
 			</li>
 		{/each}
 	</ol>
@@ -61,64 +65,63 @@
 
 <section>
 	<h2>検証</h2>
-	<input
-		type="text"
-		aria-label="検証する UUID"
-		placeholder="00000000-0000-4000-8000-000000000000"
-		bind:value={validationInput}
-		aria-invalid={isValid === false ? 'true' : undefined}
-		aria-describedby="validation-result"
-	/>
-	<small id="validation-result">
-		{#if isValid !== null}
-			{isValid ? 'UUID として正しい形式です' : 'UUID として正しくない形式です'}
-		{/if}
-	</small>
+	<div class="field border" class:invalid={isValid === false}>
+		<input
+			type="text"
+			aria-label="検証する UUID"
+			placeholder="00000000-0000-4000-8000-000000000000"
+			bind:value={validationInput}
+			aria-invalid={isValid === false ? 'true' : undefined}
+			aria-describedby="validation-result"
+		/>
+		<output id="validation-result" class:invalid={isValid === false}>
+			{#if isValid !== null}
+				{isValid ? 'UUID として正しい形式です' : 'UUID として正しくない形式です'}
+			{/if}
+		</output>
+	</div>
 </section>
 
 <style>
-	.uuid-row {
-		display: flex;
-		align-items: center;
-		gap: calc(var(--pico-spacing) * 0.5);
-		flex-wrap: wrap;
+	section {
+		margin-block-start: 2rem;
 	}
 
-	.uuid-row code {
-		flex: 1;
-		min-width: 0;
+	code {
+		background: none;
+		font-family: monospace;
+		white-space: normal;
 		word-break: break-all;
 	}
 
+	.single {
+		padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+		border-radius: 1rem;
+		background-color: var(--surface-container);
+	}
+
 	.single code {
-		padding: var(--pico-spacing);
 		font-size: 1.25rem;
+		line-height: 2rem;
 	}
 
-	.single button {
-		margin: 0;
-		padding: 0.25rem 0.75rem;
-		font-size: 0.875rem;
-	}
-
-	form {
-		max-width: 20rem;
-	}
-
-	form button {
-		flex: none;
-		white-space: nowrap;
+	.field.small {
+		inline-size: 8rem;
 	}
 
 	ol {
-		padding-left: 2.5em;
+		list-style: none;
+		margin-block-start: 1rem;
 	}
 
-	ol li {
-		margin-bottom: calc(var(--pico-spacing) * 0.5);
+	.index {
+		min-inline-size: 2rem;
+		text-align: end;
+		color: var(--on-surface-variant);
+		font-variant-numeric: tabular-nums;
 	}
 
 	input[type='text'] {
-		font-family: var(--pico-font-family-monospace);
+		font-family: monospace;
 	}
 </style>

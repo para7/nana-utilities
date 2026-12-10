@@ -1,15 +1,20 @@
 <script lang="ts">
-	import '@picocss/pico/css/pico.jade.min.css';
+	import 'beercss/dist/cdn/beer.min.css';
 	import './theme.css';
 
 	import ThemeSelect from '#lib/components/theme-select.svelte';
 	import GithubIcon from '#lib/components/github-icon.svelte';
 	import { PAGES } from '#lib/ROUTES.ts';
+	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
-	import { page } from '$app/state';
 	import type { Snippet } from 'svelte';
 
 	let { children }: { children: Snippet } = $props();
+
+	// Beer CSS の JS は読み込み時に document へ触れるため、プリレンダー中に import できない
+	onMount(() => {
+		import('beercss');
+	});
 
 	// https://svelte.dev/blog/view-transitions
 	onNavigate((navigation) => {
@@ -24,66 +29,50 @@
 	});
 </script>
 
-<header class="container">
-	<nav>
-		<ul>
-			<li><a href={PAGES['/']} class="brand">Nana Utilities</a></li>
-		</ul>
-		<ul>
-			<li><a href={PAGES['/about']}>About</a></li>
-			<li>
-				<a
-					href="https://github.com/para7/nana-utilities"
-					class="icon-link"
-					aria-label="GitHub リポジトリ"
-				>
-					<GithubIcon />
-				</a>
-			</li>
-			<li><ThemeSelect /></li>
-		</ul>
+<header>
+	<nav class="tiny-space">
+		<a href={PAGES['/']} class="brand">Nana Utilities</a>
+		<div class="max"></div>
+		<a href={PAGES['/about']} class="button transparent">About</a>
+		<a
+			href="https://github.com/para7/nana-utilities"
+			class="button circle transparent"
+			aria-label="GitHub リポジトリ"
+		>
+			<GithubIcon />
+		</a>
+		<ThemeSelect />
 	</nav>
 </header>
 
-<main class="container">
+<main>
 	{@render children()}
 </main>
-
-<footer class="container">
-	<nav>
-		<ul>
-			<!-- / 以外にいるときのみ表示 -->
-			{#if page.url.pathname !== PAGES['/']}
-				<li><a href={PAGES['/']}>トップページへ戻る</a></li>
-			{/if}
-		</ul>
-	</nav>
-</footer>
 
 <style>
 	header {
 		view-transition-name: header;
-		border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
 	}
 
-	nav {
-		flex-wrap: wrap;
-	}
-
-	.brand {
-		font-weight: 700;
-		white-space: nowrap;
-		color: inherit;
-		font-size: 1.6rem;
-		font-style: italic;
-	}
-
-	.icon-link {
-		display: inline-flex;
-		color: inherit;
+	header,
+	main {
+		inline-size: 100%;
+		max-inline-size: 64rem;
+		margin-inline: auto;
 	}
 
 	main {
-		padding-top: calc(var(--pico-spacing) * 2);
+		padding: 1rem 1rem 4rem;
+	}
+
+	.brand {
+		font-size: 1.375rem;
+		font-weight: 700;
+		font-style: italic;
+		color: var(--primary);
+	}
+
+	.button {
+		color: var(--on-surface-variant);
 	}
 </style>

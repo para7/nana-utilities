@@ -17,10 +17,10 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "10.0.1",
-		"@picocss/pico": "2.1.1",
 		"@sveltejs/adapter-static": "4.0.1",
 		"@sveltejs/kit": "3.5.1",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
+		"beercss": "5.0.3",
 		"eslint": "10.16.0",
 		"eslint-config-prettier": "10.1.9",
 		"eslint-plugin-svelte": "3.24.1",

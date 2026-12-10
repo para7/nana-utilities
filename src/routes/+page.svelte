@@ -2,12 +2,12 @@
 	import { PAGES } from '#lib/ROUTES.ts';
 
 	const tools = [
-		{ href: PAGES['/image-converter'], name: '画像形式変換' },
-		{ href: PAGES['/word-count'], name: '文字数カウント' },
-		{ href: PAGES['/formatter/json'], name: 'JSON フォーマット' },
-		{ href: PAGES['/encoder/url'], name: 'URL エンコード・デコード' },
-		{ href: PAGES['/encoder/base64'], name: 'Base64 エンコード・デコード' },
-		{ href: PAGES['/uuid-generator'], name: 'UUID 生成' }
+		{ href: PAGES['/image-converter'], name: '画像形式変換', icon: 'image' },
+		{ href: PAGES['/word-count'], name: '文字数カウント', icon: 'text_fields' },
+		{ href: PAGES['/formatter/json'], name: 'JSON フォーマット', icon: 'data_object' },
+		{ href: PAGES['/encoder/url'], name: 'URL エンコード・デコード', icon: 'link' },
+		{ href: PAGES['/encoder/base64'], name: 'Base64 エンコード・デコード', icon: 'code' },
+		{ href: PAGES['/uuid-generator'], name: 'UUID 生成', icon: 'fingerprint' }
 	];
 </script>
 
@@ -17,46 +17,57 @@
 
 <h1 class="visually-hidden">ツール一覧</h1>
 
-<ul class="tools">
+<ul class="grid">
 	{#each tools as tool (tool.href)}
-		<li><a href={tool.href}>{tool.name}</a></li>
+		<li class="s12 m6 l4">
+			<a href={tool.href} class="tool wave">
+				<i aria-hidden="true">{tool.icon}</i>
+				<span>{tool.name}</span>
+			</a>
+		</li>
 	{/each}
-	<li><span>n 進数変換</span></li>
+	<li class="s12 m6 l4">
+		<span class="tool planned">
+			<i aria-hidden="true">pin</i>
+			<span>n 進数変換</span>
+		</span>
+	</li>
 </ul>
 
 <style>
-	.tools {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-		gap: var(--pico-spacing);
-		padding: 0;
-	}
-
-	.tools li {
+	ul {
 		list-style: none;
-		margin: 0;
 	}
 
-	.tools a,
-	.tools span {
-		display: block;
-		height: 100%;
-		padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
-		border-radius: var(--pico-border-radius);
-		background: var(--pico-card-background-color);
-		box-shadow: var(--pico-card-box-shadow);
-		text-decoration: none;
-		font-weight: 600;
+	.tool {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 1rem;
+		block-size: 100%;
+		padding: 1rem;
+		border-radius: 1rem;
+		background-color: var(--surface-container);
+		font-size: 1rem;
+		font-weight: 500;
 	}
 
-	.tools a:hover {
-		background: var(--pico-card-sectioning-background-color);
+	.tool i {
+		box-sizing: content-box;
+		padding: 0.5rem;
+		border-radius: 50%;
+		background-color: var(--primary-container);
+		color: var(--on-primary-container);
 	}
 
-	.tools span {
-		color: var(--pico-muted-color);
-		box-shadow: none;
-		border: var(--pico-border-width) dashed var(--pico-form-element-border-color);
+	.planned {
 		background: none;
+		border: 0.0625rem dashed var(--outline);
+		color: var(--on-surface-variant);
+	}
+
+	.planned i {
+		background-color: var(--surface-container-high);
+		color: inherit;
 	}
 </style>

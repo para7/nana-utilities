@@ -42,7 +42,7 @@
 		</tr>
 		<tr>
 			<td>styling</td>
-			<td>Pico CSS</td>
+			<td>Beer CSS</td>
 		</tr>
 		<tr>
 			<td>hosting</td>

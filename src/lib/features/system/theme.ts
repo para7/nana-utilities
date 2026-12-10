@@ -25,12 +25,17 @@ const savePreference = (preference: ThemePreference) => {
 	}
 };
 
+export const darkSchemeQuery = () => matchMedia('(prefers-color-scheme: dark)');
+
+// Beer CSS はメディアクエリではなく body の light / dark クラスで配色を切り替える
+export const applyThemeMode = (preference: ThemePreference) => {
+	const mode =
+		preference === 'system' ? (darkSchemeQuery().matches ? 'dark' : 'light') : preference;
+	document.body.classList.remove('light', 'dark');
+	document.body.classList.add(mode);
+};
+
 export const applyThemePreference = (preference: ThemePreference) => {
-	const root = document.documentElement;
-	if (preference === 'system') {
-		delete root.dataset.theme;
-	} else {
-		root.dataset.theme = preference;
-	}
+	applyThemeMode(preference);
 	savePreference(preference);
 };

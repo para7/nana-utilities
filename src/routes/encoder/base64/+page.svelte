@@ -13,8 +13,14 @@
 
 <h1>Base64 エンコード・デコード</h1>
 
-<textarea aria-label="入力" placeholder="☆ここにテキストを入力☆" bind:value={inputData} rows={4}
-></textarea>
+<div class="field border">
+	<textarea aria-label="入力" placeholder="☆ここにテキストを入力☆" bind:value={inputData} rows={4}
+	></textarea>
+</div>
 
-<ResultBlock label="encode" value={encoded} />
-<ResultBlock label="decode" value={decoded.text} error={decoded.hasError} />
+<div class="grid">
+	<div class="s12 m6"><ResultBlock label="encode" value={encoded} /></div>
+	<div class="s12 m6">
+		<ResultBlock label="decode" value={decoded.text} error={decoded.hasError} />
+	</div>
+</div>

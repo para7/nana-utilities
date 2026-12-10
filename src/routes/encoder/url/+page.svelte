@@ -15,24 +15,34 @@
 
 <h1>URL エンコード・デコード</h1>
 
-<textarea aria-label="URL" placeholder="☆ここにURLを入力☆" bind:value={inputData} rows={4}
-></textarea>
-
-<div>
-	<div>
-		<div class="grid">
-			<ResultBlock label="encodeURI" value={encoded} />
-			<ResultBlock label="decodeURI" value={decoded} />
-		</div>
-		<p><small>http から始まる、完全な形式の URL</small></p>
-	</div>
-	<hr />
-
-	<div>
-		<div class="grid">
-			<ResultBlock label="encodeURIComponent" value={encodedComp} />
-			<ResultBlock label="decodeURIComponent" value={decodedComp} />
-		</div>
-		<p><small>URL の一部分を変換するとき用</small></p>
-	</div>
+<div class="field border">
+	<textarea aria-label="URL" placeholder="☆ここにURLを入力☆" bind:value={inputData} rows={4}
+	></textarea>
 </div>
+
+<section>
+	<h2>http から始まる、完全な形式の URL</h2>
+	<div class="grid">
+		<div class="s12 m6"><ResultBlock label="encodeURI" value={encoded} /></div>
+		<div class="s12 m6"><ResultBlock label="decodeURI" value={decoded} /></div>
+	</div>
+</section>
+
+<section>
+	<h2>URL の一部分</h2>
+	<div class="grid">
+		<div class="s12 m6"><ResultBlock label="encodeURIComponent" value={encodedComp} /></div>
+		<div class="s12 m6"><ResultBlock label="decodeURIComponent" value={decodedComp} /></div>
+	</div>
+</section>
+
+<style>
+	section {
+		margin-block-start: 2rem;
+	}
+
+	h2 {
+		font-size: 1rem;
+		font-weight: 500;
+	}
+</style>

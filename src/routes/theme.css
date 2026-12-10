@@ -1,30 +1,32 @@
-/* Pico 既定のフォーム枠線は背景との比が 1.5:1 程度で、WCAG 1.4.11 の 3:1 に届かない */
-[data-theme='light'],
-:root:not([data-theme='dark']) {
-	--pico-form-element-border-color: #8891a4;
+/* Beer CSS の見出しは表示用サイズのため、ツール画面向けに M3 の headline / title サイズへ寄せる */
+h1 {
+	font-size: 2rem;
 }
 
-@media only screen and (prefers-color-scheme: dark) {
-	:root:not([data-theme]) {
-		--pico-form-element-border-color: #646b79;
-	}
+h2 {
+	font-size: 1.375rem;
 }
 
-[data-theme='dark'] {
-	--pico-form-element-border-color: #646b79;
+h3 {
+	font-size: 1rem;
+	font-weight: 500;
 }
 
-/* Pico のフォーカスリングは半透明で、背景との比が 3:1 に届かない */
-:is(
-	a,
-	button,
-	select,
-	summary,
-	[role='button'],
-	input:is([type='checkbox'], [type='radio'], [type='range'])
-):focus-visible {
-	outline: 2px solid var(--pico-primary);
-	outline-offset: 2px;
+/* Beer CSS はリンクの色と下線をリセットするため、文中のリンクが本文と見分けられなくなる */
+main :is(p, li, td) > a:not(.button) {
+	color: var(--primary);
+	text-decoration: underline;
+}
+
+main :is(ul, ol):not([class]) {
+	padding-inline-start: 1.5rem;
+}
+
+kbd {
+	padding: 0.125rem 0.5rem;
+	border-radius: 0.25rem;
+	border: 0.0625rem solid var(--outline);
+	font-family: monospace;
 }
 
 .visually-hidden {
