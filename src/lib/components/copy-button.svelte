@@ -29,20 +29,17 @@
 
 <button
 	type="button"
-	class="secondary outline"
+	class="mdst-button--sm"
 	onclick={copy}
 	disabled={disabled || text === ''}
 	aria-label={`${target}をコピー`}
 >
 	{status === 'copied' ? 'コピー済み' : 'コピー'}
 </button>
-<span role="status" class="visually-hidden">{STATUS_TEXT[status]}</span>
+<span role="status" class="mdst-sr-only">{STATUS_TEXT[status]}</span>
 
 <style>
 	button {
-		margin: 0;
-		padding: 0.25rem 0.75rem;
-		font-size: 0.875rem;
 		white-space: nowrap;
 	}
 </style>

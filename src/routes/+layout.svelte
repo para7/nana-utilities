@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '@picocss/pico/css/pico.jade.min.css';
+	import 'mdst-ui/index.css';
 	import './theme.css';
 
 	import ThemeSelect from '#lib/components/theme-select.svelte';
@@ -63,27 +63,39 @@
 <style>
 	header {
 		view-transition-name: header;
-		border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
+		border-bottom: var(--mdst-border-width) solid var(--mdst-color-border);
 	}
 
 	nav {
+		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--mdst-space-md);
+		padding-block: var(--mdst-space-md);
+	}
+
+	nav ul {
+		display: flex;
+		align-items: center;
+		gap: var(--mdst-space-lg);
+		padding: 0;
+		list-style: none;
 	}
 
 	.brand {
 		font-weight: 700;
 		white-space: nowrap;
-		color: inherit;
+		text-decoration: none;
 		font-size: 1.6rem;
 		font-style: italic;
 	}
 
 	.icon-link {
 		display: inline-flex;
-		color: inherit;
 	}
 
 	main {
-		padding-top: calc(var(--pico-spacing) * 2);
+		padding-block: var(--mdst-space-xl);
 	}
 </style>

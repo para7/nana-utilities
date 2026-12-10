@@ -52,7 +52,7 @@
 	fieldset {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--pico-spacing);
+		gap: var(--mdst-space-md);
 	}
 
 	legend {

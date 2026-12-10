@@ -20,21 +20,21 @@
 
 <style>
 	.result {
-		margin-bottom: var(--pico-spacing);
+		margin-bottom: var(--mdst-space-md);
 	}
 
 	header {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--pico-spacing);
-		margin-bottom: calc(var(--pico-spacing) * 0.5);
+		gap: var(--mdst-space-md);
+		margin-bottom: var(--mdst-space-sm);
 	}
 
 	h2 {
 		margin: 0;
 		font-size: 1rem;
-		font-family: var(--pico-font-family-monospace);
+		font-family: var(--mdst-font-mono);
 	}
 
 	pre {
@@ -45,6 +45,6 @@
 	}
 
 	pre.error code {
-		color: var(--pico-del-color);
+		color: var(--mdst-color-danger);
 	}
 </style>

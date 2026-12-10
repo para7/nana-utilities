@@ -89,9 +89,9 @@
 			</label>
 
 			<div class="downloads">
-				<a role="button" download={images.pngFileName} href={images.pngSrc}>PNG</a>
-				<a role="button" download={images.jpegFileName} href={images.jpegSrc}>JPEG</a>
-				<a role="button" download={images.webpFileName} href={images.webpSrc}>WebP</a>
+				<a class="mdst-button" download={images.pngFileName} href={images.pngSrc}>PNG</a>
+				<a class="mdst-button" download={images.jpegFileName} href={images.jpegSrc}>JPEG</a>
+				<a class="mdst-button" download={images.webpFileName} href={images.webpSrc}>WebP</a>
 			</div>
 		</div>
 	</div>
@@ -116,10 +116,14 @@
 		object-fit: contain;
 	}
 
+	label {
+		display: block;
+	}
+
 	.range {
 		display: flex;
 		align-items: center;
-		gap: var(--pico-spacing);
+		gap: var(--mdst-space-md);
 	}
 
 	.range input {
@@ -133,14 +137,14 @@
 	.downloads {
 		display: flex;
 		flex-wrap: wrap;
-		gap: calc(var(--pico-spacing) * 0.5);
+		gap: var(--mdst-space-sm);
 	}
 
 	.paste-area {
 		text-align: center;
-		border: var(--pico-border-width) dashed var(--pico-form-element-border-color);
-		box-shadow: none;
-		padding-block: calc(var(--pico-spacing) * 4);
+		border: var(--mdst-border-width) dashed var(--mdst-color-border);
+		border-radius: var(--mdst-radius);
+		padding-block: var(--mdst-space-xl);
 	}
 
 	.paste-area p:last-child {

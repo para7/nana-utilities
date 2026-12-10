@@ -15,11 +15,11 @@
 	<title>Nana Utilities</title>
 </svelte:head>
 
-<h1 class="visually-hidden">ツール一覧</h1>
+<h1 class="mdst-sr-only">ツール一覧</h1>
 
 <ul class="tools">
 	{#each tools as tool (tool.href)}
-		<li><a href={tool.href}>{tool.name}</a></li>
+		<li><a class="mdst-card mdst-card--interactive" href={tool.href}>{tool.name}</a></li>
 	{/each}
 	<li><span>n 進数変換</span></li>
 </ul>
@@ -28,7 +28,7 @@
 	.tools {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-		gap: var(--pico-spacing);
+		gap: var(--mdst-space-md);
 		padding: 0;
 	}
 
@@ -41,22 +41,13 @@
 	.tools span {
 		display: block;
 		height: 100%;
-		padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
-		border-radius: var(--pico-border-radius);
-		background: var(--pico-card-background-color);
-		box-shadow: var(--pico-card-box-shadow);
-		text-decoration: none;
+		padding: var(--mdst-space-lg);
 		font-weight: 600;
 	}
 
-	.tools a:hover {
-		background: var(--pico-card-sectioning-background-color);
-	}
-
 	.tools span {
-		color: var(--pico-muted-color);
-		box-shadow: none;
-		border: var(--pico-border-width) dashed var(--pico-form-element-border-color);
-		background: none;
+		color: var(--mdst-color-muted);
+		border: var(--mdst-border-width) dashed var(--mdst-color-border);
+		border-radius: var(--mdst-radius);
 	}
 </style>

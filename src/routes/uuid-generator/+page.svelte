@@ -22,7 +22,7 @@
 	<div class="uuid-row single">
 		<code>{singleUuid}</code>
 		<CopyButton text={singleUuid} target="UUID" />
-		<button type="button" class="secondary outline" onclick={() => (singleUuid = generateUUID())}>
+		<button type="button" class="mdst-button--sm" onclick={() => (singleUuid = generateUUID())}>
 			再生成
 		</button>
 	</div>
@@ -31,7 +31,7 @@
 <section>
 	<h2>まとめて生成</h2>
 	<form
-		role="group"
+		class="group"
 		onsubmit={(e) => {
 			e.preventDefault();
 			multipleUuids = generateMultipleUUIDs(multipleCount);
@@ -45,7 +45,7 @@
 			max={MAX_COUNT}
 			required
 		/>
-		<button type="submit">生成</button>
+		<button type="submit" class="mdst-button--solid">生成</button>
 	</form>
 	<ol>
 		{#each multipleUuids as uuid, index (uuid)}
@@ -80,7 +80,7 @@
 	.uuid-row {
 		display: flex;
 		align-items: center;
-		gap: calc(var(--pico-spacing) * 0.5);
+		gap: var(--mdst-space-sm);
 		flex-wrap: wrap;
 	}
 
@@ -91,22 +91,25 @@
 	}
 
 	.single code {
-		padding: var(--pico-spacing);
+		padding: var(--mdst-space-md);
 		font-size: 1.25rem;
 	}
 
-	.single button {
-		margin: 0;
-		padding: 0.25rem 0.75rem;
-		font-size: 0.875rem;
-	}
-
-	form {
+	.group {
+		display: flex;
 		max-width: 20rem;
 	}
 
-	form button {
+	.group input {
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+
+	.group button {
 		flex: none;
+		margin-inline-start: calc(var(--mdst-border-width) * -1);
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
 		white-space: nowrap;
 	}
 
@@ -115,10 +118,10 @@
 	}
 
 	ol li {
-		margin-bottom: calc(var(--pico-spacing) * 0.5);
+		margin-bottom: var(--mdst-space-sm);
 	}
 
 	input[type='text'] {
-		font-family: var(--pico-font-family-monospace);
+		font-family: var(--mdst-font-mono);
 	}
 </style>

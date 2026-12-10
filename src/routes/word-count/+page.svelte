@@ -32,7 +32,21 @@
 
 <style>
 	label {
-		margin-bottom: var(--pico-spacing);
+		margin-block: var(--mdst-space-md);
+	}
+
+	/* modest-ui の th は列見出し向けの装飾のため、行見出しでは td と揃える */
+	th {
+		padding-block: var(--mdst-space-md);
+		font-size: inherit;
+		text-transform: none;
+		letter-spacing: normal;
+		color: inherit;
+		border-bottom-color: var(--mdst-color-subtle);
+	}
+
+	tr:last-child th {
+		border-bottom: none;
 	}
 
 	td {

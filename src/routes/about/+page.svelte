@@ -42,7 +42,7 @@
 		</tr>
 		<tr>
 			<td>styling</td>
-			<td>Pico CSS</td>
+			<td>modest-ui</td>
 		</tr>
 		<tr>
 			<td>hosting</td>
