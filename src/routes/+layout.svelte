@@ -6,6 +6,7 @@
 	import GithubIcon from '#lib/components/github-icon.svelte';
 	import { PAGES } from '#lib/ROUTES.ts';
 	import { onNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 
 	let { children } = $props();
 
@@ -47,6 +48,17 @@
 	{@render children()}
 </main>
 
+<footer class="container">
+	<nav>
+		<ul>
+		<!-- / 以外にいるときのみ表示 -->
+		{#if page.url.pathname !== PAGES['/']}
+			<li><a href={PAGES['/']}>トップページへ戻る</a></li>
+		{/if}
+		</ul>
+	</nav>
+</footer>
+
 <style>
 	header {
 		view-transition-name: header;
@@ -61,6 +73,8 @@
 		font-weight: 700;
 		white-space: nowrap;
 		color: inherit;
+		font-size: 1.6rem;
+		font-style: italic;
 	}
 
 	.icon-link {

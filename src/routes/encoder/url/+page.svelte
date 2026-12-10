@@ -18,15 +18,21 @@
 <textarea aria-label="URL" placeholder="☆ここにURLを入力☆" bind:value={inputData} rows={4}
 ></textarea>
 
-<div class="grid">
+<div>
 	<div>
-		<ResultBlock label="encodeURI" value={encoded} />
-		<ResultBlock label="decodeURI" value={decoded} />
-		<p><small>http から始まる、完全な形式の URL を変換する</small></p>
+		<div class="grid">
+			<ResultBlock label="encodeURI" value={encoded} />
+			<ResultBlock label="decodeURI" value={decoded} />
+		</div>
+		<p><small>http から始まる、完全な形式の URL</small></p>
 	</div>
+	<hr />
+
 	<div>
-		<ResultBlock label="encodeURIComponent" value={encodedComp} />
-		<ResultBlock label="decodeURIComponent" value={decodedComp} />
-		<p><small>クエリパラメータなど、URL の一部分を変換する</small></p>
+		<div class="grid">
+			<ResultBlock label="encodeURIComponent" value={encodedComp} />
+			<ResultBlock label="decodeURIComponent" value={decodedComp} />
+		</div>
+		<p><small>URL の一部分を変換するとき用</small></p>
 	</div>
 </div>
