@@ -1,103 +1,65 @@
 <script lang="ts">
-	let inputJson = '';
-	let indentWidth = 2;
-	let feedbackMessage = '';
+	import ResultBlock from '#lib/components/result-block.svelte';
 
-	$: result = ((): { text: string; copyable: boolean } => {
+	const INDENTS = [
+		{ value: 2, label: '2' },
+		{ value: 4, label: '4' },
+		{ value: 8, label: '8' },
+		{ value: '\t', label: 'tab' }
+	];
+
+	let inputJson = $state('');
+	let indent: number | string = $state(2);
+
+	let result = $derived.by((): { text: string; error: boolean } => {
 		if (inputJson === '') {
-			return { copyable: false, text: '' };
+			return { text: '', error: false };
 		}
-
 		try {
-			const formatted = JSON.stringify(JSON.parse(inputJson), null, indentWidth);
-			return { copyable: true, text: formatted };
+			return { text: JSON.stringify(JSON.parse(inputJson), null, indent), error: false };
 		} catch (e) {
-			return { copyable: false, text: 'JSON形式が正しくありません' + String(e) };
+			return { text: `JSON 形式が正しくありません: ${String(e)}`, error: true };
 		}
-	})();
-
-	const copyText = () => {
-		if (!result.copyable) {
-			return;
-		}
-		feedbackMessage = 'コピーしました！';
-
-		setTimeout(() => {
-			feedbackMessage = '';
-		}, 500);
-		navigator.clipboard.writeText(result.text);
-	};
+	});
 </script>
 
 <svelte:head>
-	<title>JSONフォーマット</title>
+	<title>JSON フォーマット | Nana Utilities</title>
 </svelte:head>
 
-<h1>JSON Format</h1>
+<h1>JSON フォーマット</h1>
 
-<div class="editor">
-	<!-- <label>
-		インデント深さ
-		<input type="number" bind:value={indentWidth} />
-	</label> -->
-	<!-- 2,4,8,tabを選択できるチェックボックス -->
-	<label>
-		<input type="radio" name="indentWidth" value={2} bind:group={indentWidth} />
-		2
-	</label>
-	<label>
-		<input type="radio" name="indentWidth" value={4} bind:group={indentWidth} />
-		4
-	</label>
-	<label>
-		<input type="radio" name="indentWidth" value={8} bind:group={indentWidth} />
-		8
-	</label>
-	<label>
-		<input type="radio" name="indentWidth" value={'\t'} bind:group={indentWidth} />
-		tab
-	</label>
-</div>
+<textarea
+	aria-label="JSON"
+	placeholder="☆ここにJSONを入力☆"
+	bind:value={inputJson}
+	rows={6}
+	aria-invalid={result.error ? 'true' : undefined}></textarea>
 
-<textarea placeholder="☆ここにJSONを入力☆" bind:value={inputJson} rows={6}></textarea>
+<fieldset>
+	<legend>インデント</legend>
+	{#each INDENTS as option (option.label)}
+		<label>
+			<input type="radio" name="indent" value={option.value} bind:group={indent} />
+			{option.label}
+		</label>
+	{/each}
+</fieldset>
 
-<div>
-	<button onclick={copyText} disabled={!result.copyable}>
-		フォーマットされたJSONをコピーする
-	</button>
-	<span>{feedbackMessage}</span>
-</div>
-
-<div class="result">
-	<pre>{result.text}</pre>
-</div>
-
-<!-- {text.length} -->
+<ResultBlock label="フォーマット結果" value={result.text} error={result.error} />
 
 <style>
-	textarea {
+	fieldset {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--pico-spacing);
+	}
+
+	legend {
 		width: 100%;
-		background-color: var(--gray-2);
-		color: var(--gray-12);
 	}
 
-	.editor {
-		background-color: var(--gray-5);
-		padding: 1rem;
-		margin: 0.5rem;
-		/* transition: var(--theme-transition-colors); */
-	}
-
-	.result {
-		background-color: var(--gray-4);
-		/* transition: var(--theme-transition-colors); */
-	}
-
-	pre {
-		white-space: pre-wrap;
-	}
-
-	input {
-		width: 5em;
+	label {
+		margin: 0;
 	}
 </style>

@@ -1,14 +1,20 @@
 <script lang="ts">
+	import '@picocss/pico/css/pico.jade.min.css';
 	import './theme.css';
 
-	import ThemeButton from '#lib/components/theme-button.svelte';
+	import ThemeSelect from '#lib/components/theme-select.svelte';
+	import GithubIcon from '#lib/components/github-icon.svelte';
 	import { PAGES } from '#lib/ROUTES.ts';
 	import { onNavigate } from '$app/navigation';
-	import GithubIcon from '#lib/components/github-icon.svelte';
+	import { page } from '$app/state';
+	import type { Snippet } from 'svelte';
+
+	let { children }: { children: Snippet } = $props();
 
 	// https://svelte.dev/blog/view-transitions
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {
 				resolve();
@@ -18,103 +24,66 @@
 	});
 </script>
 
-<div>
-	<div class="flex header">
-		<h1>
-			<a href={PAGES['/']}> UTILITIES </a>
-			<span> @para7</span>
-		</h1>
+<header class="container">
+	<nav>
+		<ul>
+			<li><a href={PAGES['/']} class="brand">Nana Utilities</a></li>
+		</ul>
+		<ul>
+			<li><a href={PAGES['/about']}>About</a></li>
+			<li>
+				<a
+					href="https://github.com/para7/nana-utilities"
+					class="icon-link"
+					aria-label="GitHub リポジトリ"
+				>
+					<GithubIcon />
+				</a>
+			</li>
+			<li><ThemeSelect /></li>
+		</ul>
+	</nav>
+</header>
 
-		<a class="toplink" href={PAGES['/about']}> about</a>
-		<a class="toplink" href={PAGES['/']}>top</a>
+<main class="container">
+	{@render children()}
+</main>
 
-		<a href="https://github.com/para7/nana-utilities" target="_blank" rel="noopener noreferrer">
-			<GithubIcon></GithubIcon>
-		</a>
-
-		<ThemeButton />
-	</div>
-
-	<div class="container">
-		<slot></slot>
-	</div>
-</div>
+<footer class="container">
+	<nav>
+		<ul>
+			<!-- / 以外にいるときのみ表示 -->
+			{#if page.url.pathname !== PAGES['/']}
+				<li><a href={PAGES['/']}>トップページへ戻る</a></li>
+			{/if}
+		</ul>
+	</nav>
+</footer>
 
 <style>
-	.flex {
-		display: flex;
-		align-items: end;
-		gap: 1rem;
-		/* 下部分にだけ枠線を付ける */
-		border-bottom: 1px solid var(--gray-12);
-		padding-bottom: 1rem;
-	}
-
-	span {
-		font-size: 1rem;
-	}
-
-	h1 {
-		font-style: italic;
-		font-size: 3rem;
-		flex: 1;
-		font-weight: bold;
-	}
-
-	/* aタグに囲まれた h1 タグの色が変わるのを無効化する */
-	h1 a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.toplink {
-		font-size: 1.25rem;
-	}
-
-	.container {
-		margin: 1rem;
-	}
-
-	/* https://svelte.dev/blog/view-transitions */
-	@keyframes fade-in {
-		from {
-			opacity: 0;
-		}
-	}
-
-	@keyframes fade-out {
-		to {
-			opacity: 0;
-		}
-	}
-
-	@keyframes slide-from-right {
-		from {
-			transform: translateX(30px);
-		}
-	}
-
-	@keyframes slide-to-left {
-		to {
-			transform: translateX(-30px);
-		}
-	}
-
-	:root::view-transition-old(root) {
-		animation:
-			90ms cubic-bezier(0.4, 0, 1, 1) both fade-out,
-			300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-to-left;
-	}
-
-	:root::view-transition-new(root) {
-		animation:
-			210ms cubic-bezier(0, 0, 0.2, 1) 90ms both fade-in,
-			300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-from-right;
-	}
-
-	.header {
-		display: flex;
-		justify-content: space-between;
+	header {
 		view-transition-name: header;
+		border-bottom: var(--pico-border-width) solid var(--pico-muted-border-color);
+	}
+
+	nav {
+		flex-wrap: wrap;
+	}
+
+	.brand {
+		font-weight: 700;
+		white-space: nowrap;
+		color: inherit;
+		font-size: 1.6rem;
+		font-style: italic;
+	}
+
+	.icon-link {
+		display: inline-flex;
+		color: inherit;
+	}
+
+	main {
+		padding-top: calc(var(--pico-spacing) * 2);
 	}
 </style>

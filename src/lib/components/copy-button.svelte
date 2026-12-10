@@ -1,26 +1,48 @@
 <script lang="ts">
-	export let text: string;
-	export let onclick = () => {};
-	export let disabled = false;
+	type Props = {
+		text: string;
+		/** 何をコピーするか。読み上げで複数のコピーボタンを区別する */
+		target: string;
+		disabled?: boolean;
+	};
 
-	export let button_text = 'copy';
+	let { text, target, disabled = false }: Props = $props();
 
-	function action() {
-		navigator.clipboard.writeText(text);
-		onclick();
+	let status: 'idle' | 'copied' | 'failed' = $state('idle');
+	let timer: ReturnType<typeof setTimeout> | undefined;
 
-		const tmp = button_text;
-		button_text = 'copied!';
-		setTimeout(() => {
-			button_text = tmp;
-		}, 1000);
+	const STATUS_TEXT = { idle: '', copied: 'コピーしました', failed: 'コピーできませんでした' };
+
+	async function copy() {
+		clearTimeout(timer);
+		try {
+			await navigator.clipboard.writeText(text);
+			status = 'copied';
+		} catch {
+			status = 'failed';
+		}
+		timer = setTimeout(() => {
+			status = 'idle';
+		}, 2000);
 	}
 </script>
 
-<button onclick={action} disabled={disabled || text === ''}>{button_text}</button>
+<button
+	type="button"
+	class="secondary outline"
+	onclick={copy}
+	disabled={disabled || text === ''}
+	aria-label={`${target}をコピー`}
+>
+	{status === 'copied' ? 'コピー済み' : 'コピー'}
+</button>
+<span role="status" class="visually-hidden">{STATUS_TEXT[status]}</span>
 
 <style>
-	/* button {
-		width: 4.5em;
-	} */
+	button {
+		margin: 0;
+		padding: 0.25rem 0.75rem;
+		font-size: 0.875rem;
+		white-space: nowrap;
+	}
 </style>

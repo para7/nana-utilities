@@ -1,45 +1,42 @@
 <script lang="ts">
 	import { TextCount } from './TextCount';
 
-	let text = '';
-	let includeBreakLine = true;
+	let text = $state('');
+	let includeBreakLine = $state(true);
 
-	$: counts = TextCount(text, { includeBreakLine });
+	let counts = $derived(TextCount(text, { includeBreakLine }));
 </script>
 
 <svelte:head>
-	<title>文字数カウント</title>
+	<title>文字数カウント | Nana Utilities</title>
 </svelte:head>
 
-<h1>Words Count</h1>
+<h1>文字数カウント</h1>
 
-<textarea placeholder="☆ここにテキストを入力☆" bind:value={text}></textarea>
+<textarea aria-label="テキスト" placeholder="☆ここにテキストを入力☆" bind:value={text} rows={12}
+></textarea>
 
-<div class="editor">
-	<label>
-		<input type="checkbox" bind:checked={includeBreakLine} /> 改行をカウントに含める
-	</label>
-</div>
+<label>
+	<input type="checkbox" role="switch" bind:checked={includeBreakLine} />
+	改行をカウントに含める
+</label>
 
-<!-- {text.length} -->
-
-<p>文字数: {counts.charCount}</p>
-<p>全角文字数: {counts.fullWidthCount}</p>
-<p>半角文字数: {counts.halfWidthCount}</p>
-<p>UTF-8 byte size: {counts.byteCount}</p>
+<table>
+	<tbody>
+		<tr><th scope="row">文字数</th><td>{counts.charCount}</td></tr>
+		<tr><th scope="row">全角文字数</th><td>{counts.fullWidthCount}</td></tr>
+		<tr><th scope="row">半角文字数</th><td>{counts.halfWidthCount}</td></tr>
+		<tr><th scope="row">UTF-8 バイト数</th><td>{counts.byteCount}</td></tr>
+	</tbody>
+</table>
 
 <style>
-	textarea {
-		height: 50vh;
-		width: 100%;
-		background-color: var(--gray-2);
-		color: var(--gray-12);
+	label {
+		margin-bottom: var(--pico-spacing);
 	}
 
-	.editor {
-		background-color: var(--gray-5);
-		padding: 1rem;
-		margin: 0.5rem;
-		/* transition: var(--theme-transition-colors); */
+	td {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
 	}
 </style>

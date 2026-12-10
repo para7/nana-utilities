@@ -1,16 +1,10 @@
-let userTheme = localStorage.theme;
+// src/lib/features/system/theme.ts と同じキー・値を扱う
+try {
+	const preference = localStorage.getItem('theme-preference');
 
-// light, dark以外の値だったら検出を行う
-if (!['light', 'dark'].includes(userTheme)) {
-	const systemIsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-	const detectedTheme = systemIsDark ? 'dark' : 'light';
-
-	localStorage.setItem('theme', detectedTheme);
-	userTheme = detectedTheme;
-}
-
-// 初回ダークモード適用
-if (userTheme === 'dark') {
-	document.documentElement.classList.add('dark');
+	if (preference === 'light' || preference === 'dark') {
+		document.documentElement.dataset.theme = preference;
+	}
+} catch {
+	// ストレージが禁止された環境では system として扱う
 }
